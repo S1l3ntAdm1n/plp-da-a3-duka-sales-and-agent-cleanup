@@ -14,3 +14,28 @@ Audited `agent_transactions.csv` (**612** raw rows) and `agents.csv` (**20** age
 1. Install dependencies:
    ```bash
    pip install -r requirements.txt
+
+1.Regenerate raw datasets (duka_sales.csv, agents.csv, agent_transactions.csv):
+     python generate_data.py
+2. Run agent_cleanup.ipynb from top to bottom (imports clean_agent_data from cleaning_pipeline.py and generates outputs/agent_transactions_clean.csv).and checks totals against excel/duka_branch_summary.xlsx).
+3. Run agent_cleanup.ipynb from top to bottom (imports clean_agent_data from cleaning_pipeline.py and generates outputs/agent_transactions_clean.csv).
+
+
+Duka Electronics Executive Summary
+Duka Electronics generated KES 71,792,500 in total revenue across 1,000 orders from January to June 2026.
+
+The Nairobi branch led all locations with KES 26,106,100 in revenue (36.4% share) across 376 orders.
+
+Laptop generated the highest product revenue at KES 41,535,000, while Tablet led unit volume with 691 units sold.
+
+April 2026 (2026-04) was the strongest month at KES 13,518,300, beating the lowest month (June 2026 (2026-06) at KES 10,903,400) by 23.98%.
+
+Premium online orders from Nairobi and Mombasa totaled 102 orders and KES 11,163,000 in revenue.
+
+Agent Network Row Counts (Before vs. After)
+Before cleaning (agent_transactions.csv): 612 rows (600 base records plus 12 sampled duplicate rows).
+
+After cleaning (outputs/agent_transactions_clean.csv): 601 rows (11 exact duplicate rows removed; 8 transactions with unknown agent AG099 retained with county = "Unknown").
+"""
+
+
